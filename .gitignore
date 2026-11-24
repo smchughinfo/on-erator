@@ -1,0 +1,18 @@
+# NEVER commit real credentials
+firmware/on-erator/config.h
+config.h
+
+# build output
+service/publish/
+service/**/bin/
+service/**/obj/
+service/*.log
+service/deploy.log
+*.log
+
+# editor / OS
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

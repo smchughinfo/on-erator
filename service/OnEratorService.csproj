@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UserSecretsId>dotnet-OnEratorService-77db2a2e-1cc4-4c1e-a133-a6b38a6399e6</UserSecretsId>
+    <!-- publish\ is the deploy output dir, nested inside this project dir. Without this,
+         every dotnet publish glob-includes the previous run's publish\ output as Content
+         and copies it into itself, nesting deeper (publish\publish\publish\...) every deploy.
+         Same problem for the helper subprojects' own bin\/obj\ (Compile Remove below only
+         stops .cs compilation, not Content/None globbing of their other build artifacts). -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish\**;ScreenCaptureHelper\bin\**;ScreenCaptureHelper\obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="ScreenCaptureHelper\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.5" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.5" />
+    <PackageReference Include="System.Management" Version="10.0.5" />
+  </ItemGroup>
+
+</Project>

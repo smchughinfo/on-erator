@@ -1,0 +1,40 @@
+// ── ON-erator configuration ───────────────────────────────────────────────────
+// Copy this file to config.h and fill in your values (or run tools/gen-config.py, which
+// writes config.h for you with a random portal password and authenticator secret).
+// config.h is gitignored — never commit real credentials. Everything in it is compiled
+// into the board's flash in plain text, so use passwords you don't reuse anywhere else.
+
+#pragma once
+
+// ── WiFi (the ESP32-S3 is 2.4 GHz only) ───────────────────────────────────────
+#define WIFI_SSID      "YourNetworkName"
+#define WIFI_PASSWORD  "YourWiFiPassword"
+
+// ── Web portal ────────────────────────────────────────────────────────────────
+// Sign-in needs this username + password AND a 6-digit code from your authenticator app.
+#define PORTAL_USER    "admin"
+#define PORTAL_PASS    "change-me-to-something-long-and-unique"
+
+// TOTP secret (Base32) for the authenticator app. Generate one:
+//   python3 -c "import base64,os; print(base64.b32encode(os.urandom(20)).decode())"
+#define TOTP_SECRET    "REPLACEME"
+
+// First-time authenticator enrollment: uncomment, flash, open http://<board-ip>/totp-setup and add the
+// account to your authenticator app (it's behind the portal password), then comment this out and re-flash.
+// #define ENABLE_TOTP_SETUP
+
+// ── Windows auto-login ────────────────────────────────────────────────────────
+// After a scheduled/remote power-on the board waits for the sign-in screen, wakes it with the Up Arrow
+// key, then types this PIN once. Leave it "" to only wake the screen and type nothing.
+// It is stored in the board's flash in plain text — see SECURITY.md before using a real PIN or password.
+#define WINDOWS_PIN    "0000"
+
+// ── Optional ──────────────────────────────────────────────────────────────────
+// Time zone for schedules (POSIX TZ string). Default is US Eastern. Find yours:
+//   https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
+// #define SCHED_TZ "PST8PDT,M3.2.0,M11.1.0"
+
+// Report this network's external IP to your own HTTPS endpoint once an hour (off unless defined). You
+// don't need this if you reach the portal over a VPN.
+// #define IP_REPORT_URL    "https://example.com/api/my-ip"
+// #define IP_REPORT_SECRET "sent-as-an-X-Secret-header"

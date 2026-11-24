@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">
+  <title>ON-erator wiring diagram</title>
+  <desc>An ESP32-S3 GPIO 17 drives a dual-MOSFET module wired across the motherboard PWR_SW header as a low-side switch, with a 10k pulldown on the trigger line. Two USB-C cables connect the board's UART and native USB ports to the motherboard's USB 2.0 headers.</desc>
+  <rect width="1080" height="660" rx="14" fill="#0d0d10"/>
+  <defs>
+    <marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="#cfcfcf"/></marker>
+    <style>
+      .box{fill:#111116;stroke:#2c2c38;stroke-width:1.5}
+      .t{fill:#f0f0f0;font-size:15px}
+      .s{fill:#a8a8b6;font-size:13px}
+      .pin{fill:#cfcfcf;font-size:13px;font-family:'Space Mono',Consolas,monospace}
+      .wire{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+      .g{stroke:#22c55e}.gr{stroke:#7b7b8a}.y{stroke:#eab308}.b{stroke:#4aa8ff}.w{stroke:#d8d8e0}
+      .warn{fill:#ff7a7a;font-size:12.5px}
+      .dim{fill:#6b6b78}
+    </style>
+  </defs>
+
+  <text x="28" y="40" class="t" style="font-size:20px;font-weight:600">ON-erator wiring</text>
+  <text x="28" y="62" class="s">The whole build: 2 USB cables, 2 wires + a 10k resistor at the MOSFET, 2 wires to the PWR_SW header.</text>
+
+  <!-- ESP32-S3 -->
+  <rect class="box" x="30" y="110" width="230" height="420" rx="10"/>
+  <text x="48" y="138" class="t" style="font-weight:600">ESP32-S3 dev board</text>
+  <text x="48" y="156" class="s">(on its screw-terminal adapter)</text>
+  <text x="48" y="230" class="pin">GPIO 17</text>
+  <text x="48" y="290" class="pin">GND</text>
+  <circle cx="260" cy="225" r="5" fill="#cfcfcf"/><circle cx="260" cy="285" r="5" fill="#cfcfcf"/>
+  <rect x="48" y="412" width="194" height="46" rx="7" fill="#17171e" stroke="#2c2c38"/><text x="60" y="431" class="pin">USB-C  "UART"</text><text x="60" y="448" class="s">CH343: flash + serial</text>
+  <rect x="48" y="466" width="194" height="46" rx="7" fill="#17171e" stroke="#2c2c38"/><text x="60" y="485" class="pin">USB-C  "USB"</text><text x="60" y="502" class="s">native: keyboard + video</text>
+
+  <!-- trigger wire + pulldown -->
+  <path class="wire g" d="M260 225 H480" marker-end="url(#dot)"/>
+  <path class="wire gr" d="M260 285 H480" marker-end="url(#dot)"/>
+  <path d="M318 225 V237 l8 6 l-16 10 l16 10 l-16 10 l8 6 V285" fill="none" stroke="#eab308" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="318" cy="225" r="3.5" fill="#cfcfcf"/><circle cx="318" cy="285" r="3.5" fill="#cfcfcf"/>
+  <text x="338" y="250" class="s" style="fill:#eab308">10k pulldown</text>
+  <text x="338" y="267" class="s" style="fill:#eab308">(gate low at boot)</text>
+
+  <!-- MOSFET module -->
+  <rect class="box" x="480" y="110" width="230" height="250" rx="10"/>
+  <text x="498" y="138" class="t" style="font-weight:600">Dual-MOSFET module</text>
+  <text x="498" y="156" class="s">(HW-517 style, 5-36V, low-side)</text>
+  <text x="498" y="230" class="pin">TRIG / PWM</text>
+  <text x="498" y="290" class="pin">GND</text>
+  <text x="498" y="340" class="s" style="font-size:12px">control header: use only these two</text>
+  <text x="600" y="176" class="pin dim">OUT+  unused</text>
+  <text x="600" y="206" class="pin">OUT-</text>
+  <text x="600" y="266" class="pin dim">VIN+  unused</text>
+  <text x="600" y="296" class="pin">VIN-</text>
+  <circle cx="710" cy="202" r="5" fill="#cfcfcf"/><circle cx="710" cy="292" r="5" fill="#cfcfcf"/>
+
+  <!-- PWR_SW header -->
+  <rect class="box" x="810" y="110" width="240" height="250" rx="10"/>
+  <text x="828" y="138" class="t" style="font-weight:600">Motherboard</text>
+  <text x="828" y="156" class="s">front-panel header</text>
+  <text x="828" y="200" class="pin">PWR_SW</text><text x="828" y="218" class="s">3.3V pin</text>
+  <text x="828" y="290" class="pin">PWR_SW</text><text x="828" y="308" class="s">ground pin</text>
+  <circle cx="810" cy="202" r="5" fill="#cfcfcf"/><circle cx="810" cy="292" r="5" fill="#cfcfcf"/>
+  <path class="wire y" d="M710 202 H810"/>
+  <path class="wire b" d="M710 292 H810"/>
+
+  <text x="730" y="396" class="s" style="font-size:12.5px">Both pins also still go to the case button.</text>
+  <text x="730" y="413" class="s" style="font-size:12.5px">GPIO 17 HIGH closes the same circuit.</text>
+  <text x="730" y="442" class="warn">Polarity matters: 3.3V pin to OUT-,</text>
+  <text x="730" y="459" class="warn">ground pin to VIN-. Reversed, the body diode</text>
+  <text x="730" y="476" class="warn">conducts and the PC sees a held button.</text>
+  <text x="730" y="493" class="warn">Check with a meter (diode mode) first.</text>
+
+  <!-- USB cables -->
+  <rect class="box" x="480" y="520" width="570" height="124" rx="10"/>
+  <text x="498" y="548" class="t" style="font-weight:600">Motherboard USB 2.0 header(s)</text>
+  <text x="498" y="568" class="s">Two cables: USB-C on the board end, 4 jumper wires on the header end.</text>
+  <text x="498" y="594" class="pin">red 5V   white D-   green D+   black GND</text>
+  <text x="498" y="614" class="s" style="font-size:12.5px">Check your motherboard manual for the header pinout.</text>
+  <text x="498" y="632" class="s" style="font-size:12.5px">The header keeps the board powered when the PC is off.</text>
+  <path class="wire w" d="M242 435 H400 V560 H480"/>
+  <path class="wire w" d="M242 489 H380 V580 H480"/>
+</svg>
