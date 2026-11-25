@@ -49,6 +49,34 @@ flowchart LR
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the custom video pipeline and the bugs it taught us:
 [docs/VIDEO.md](docs/VIDEO.md).
 
+## The whole point: getting back to your agent
+
+If you run an AI agent on your home PC, a reboot used to mean it was gone until you got home. With ON-erator the whole
+sequence runs by itself, about **two to three minutes** from the button press (it depends on your drives and how Windows
+feels that day):
+
+1. ON-erator presses power and waits for the sign-in screen.
+2. It wakes the screen and types your PIN.
+3. Your remote-access tool (Tailscale, RustDesk, RDP, whatever you use) starts with Windows.
+4. A startup script launches your agent, so it's waiting when you connect.
+
+The scripts for step 4 are in [`cc_launcher/`](cc_launcher/): `cc_launcher.sh` starts Claude Code in a detached tmux
+session inside WSL with Remote Control enabled, and `cc_launcher.bat` is the Windows wrapper to drop in your startup
+folder (`shell:startup`). Edit them for your own agent and working folder.
+
+> `--dangerously-skip-permissions` lets the agent act without asking. Only use it on a machine and in a folder where you're
+> comfortable with that.
+
+### Or let your agent build the whole thing
+
+ON-erator was built by a person and an AI agent, hour by hour, on real hardware, so this repo is written for agents. It
+includes [AGENTS.md](AGENTS.md) with the safety rules, a phase-by-phase build with a check after every step, and a list of
+the traps that cost the most time. Paste this into your agent:
+
+```text
+I want to build the ON-erator from https://github.com/smchughinfo/on-erator. Read AGENTS.md, README.md and hardware/README.md first. Work in phases and verify each one before starting the next. Ask me before doing anything physical or irreversible — wiring, pressing the power button, flashing, installing the service, changing Windows or router settings. Never print, log or commit my passwords, PIN, WiFi password or authenticator secret; I'll type secrets into tools/gen-config.py myself. Never press the power button on a PC that's on. Start by checking my prerequisites and asking me what hardware I have.
+```
+
 ## Parts (≈ $20)
 
 | Part | Cost | Notes |
