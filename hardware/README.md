@@ -76,8 +76,10 @@ can share a header.
 
 <p align="center"><img src="images/usb-pin-cable.jpg" alt="A USB-C cable spliced to four jumper wires" width="420"></p>
 
-The headers must stay powered when the PC is off (they do by default on the board we used; if yours doesn't, look for a
-BIOS option about USB power in S5 / ErP).
+The headers must stay powered when the PC is off (they do by default on the board we used). If yours doesn't, look in the
+BIOS for **ErP**, **EuP** or **Deep Sleep** and leave it disabled, or a "USB power in S5 / standby" option and turn it on.
+Quick test: plug any USB device into one of those ports, shut the PC down, and see if it stays powered. If the board
+can't do it, you'll need another 5 V feed (a standby line from the PSU, or an external USB supply), which means more wiring.
 
 ### 5. Windows power-button setting
 
