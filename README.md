@@ -32,7 +32,7 @@ boot failures, a broken Windows. **It can do that; ON-erator can't.** Reach for 
 
 Reach for ON-erator when the machine is fine and you just need it to *be on, logged in, and visible*, wherever you are —
 and then use RDP, a remote-desktop tool, or an AI agent the way you normally would. Because it captures from inside
-Windows, it handles **every** monitor (built and tested on seven, including portrait ones) and never touches your display layout.
+Windows, it handles **every** monitor (built and tested on seven, including portrait ones).
 
 ## How it works
 
