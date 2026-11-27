@@ -27,8 +27,7 @@ screw into a **5.25" drive-bay tray** (the tool-less kind that slides in and out
 layers, 15 % infill, no supports**, a 0.6 mm nozzle on a Flashforge Adventurer 5M Pro (Bambu Studio / Orca project). It uses
 roughly 16 g of filament.
 
-The screw holes have threads modeled in, but they print as small nubs (at least on the M4 holes) rather than clean threads;
-self-tapping screws bite into the plastic and hold fine. A rotatable 3D preview and download live on the [project page](https://vibes.seanmchugh.dev/on-erator).
+The screw holes have threads modeled in, but they may not print well. It's fine, the bolts will screw in anyways. A rotatable 3D preview and download live on the [project page](https://vibes.seanmchugh.dev/on-erator).
 
 <p align="center"><img src="images/on-erator-bare.jpg" alt="The bare build, top view" width="360"></p>
 
