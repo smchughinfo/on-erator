@@ -55,7 +55,7 @@ verify the board enumerates: UART port ⇒ a COM port named "USB-Enhanced-SERIAL
 2. `tools/flash.sh` (or `tools/flash.ps1`). Retries on "wrong boot mode" are normal. If the port is busy, the service or a
    serial monitor has it.
 3. Find the board's IP (router's client list). Verify: `curl -s -o /dev/null -w '%{http_code}' http://<ip>/login` → `200`.
-   The portal can take ~100 s after boot if it has no NTP.
+   The portal can take ~30 s longer to start if it gets no time (router NTP first, then public NTP).
 
 ## Phase 3 — the Windows service
 

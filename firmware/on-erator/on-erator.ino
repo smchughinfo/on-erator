@@ -2109,11 +2109,15 @@ void setup() {
   Serial.println(WiFi.localIP());
 
   // NTP time sync (needed for schedules)
-  configTzTime(SCHED_TZ, "pool.ntp.org", "time.nist.gov");
+  // Router first, so a board with no internet can still get the time (if the router serves NTP).
+  static char routerIp[16];  // static: SNTP keeps the pointer, not a copy
+  strlcpy(routerIp, WiFi.gatewayIP().toString().c_str(), sizeof(routerIp));
+  configTzTime(SCHED_TZ, routerIp, "pool.ntp.org", "time.nist.gov");
   {
     struct tm t = {};
     int tries = 0;
-    while (!getLocalTime(&t) && tries++ < 20) delay(500);
+    // No internet => each getLocalTime() blocks 5 s; unfed, that trips the 60 s watchdog and boot-loops.
+    while (!getLocalTime(&t, 1000) && tries++ < 20) { esp_task_wdt_reset(); delay(500); }
     Serial.println(tries < 20 ? "NTP synced" : "NTP sync failed");
   }
 

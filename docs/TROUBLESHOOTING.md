@@ -16,9 +16,9 @@ uses `"SerialPort": "auto"`. Set `UART_VID_PID` for `flash.sh` if your board use
 
 ## Portal and network
 
-**The portal can take up to ~100 seconds to come up after boot** — it waits for NTP (the time is needed for authenticator codes
-and schedules) before starting its web server. If the board has no internet access, it times out and continues. Give the
-board an address reservation in a DHCP range that **has** internet access.
+**The portal can take up to ~30 seconds longer to come up after boot** — it waits for NTP (the time is needed for authenticator codes
+and schedules) before starting its web server. If it gets no time, it gives up and starts anyway. The board asks your router for the time first, then public NTP
+servers, so a board kept off the internet works **only if your router serves NTP**. Otherwise sign-in codes will fail.
 
 **Can't sign in, code always wrong** — the board's clock must be right (NTP) and your phone's too; TOTP allows ±30 s.
 
